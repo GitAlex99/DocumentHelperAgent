@@ -1,6 +1,7 @@
-def main():
-    print("Hello from documenthelper!")
+from fastapi import FastAPI
+from app.api import pdf, aiChat
 
+app= FastAPI()
 
-if __name__ == "__main__":
-    main()
+app.include_router(pdf.router, prefix="/api/v1")
+app.include_router(aiChat.router, prefix="/api/v1")
