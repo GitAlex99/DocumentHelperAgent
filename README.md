@@ -37,6 +37,7 @@ LangChain
 OpenAI (Embeddings + LLM)
 Pinecone (Vector Database)
 Llama Cloud (PDF parsing)
+
 📌 Notes
 The system retains previously uploaded documents, enabling cross-document querying
 Retrieval is configured to return the top-k most relevant results
