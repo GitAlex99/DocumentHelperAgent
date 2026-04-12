@@ -28,12 +28,12 @@ Provide a detailed answer:"""
 
 llm = ChatOpenAI()
 
-def retrievePdfAndAnswer():
+def retrieve_pdf_and_answer():
     print("Retrieving PDF")
 
     retrieval_chain = (
         RunnablePassthrough.assign(
-            context= itemgetter("question") | retriever | formatDocs
+            context= itemgetter("question") | retriever | format_docs
         )
         | prompt_template
         | llm
@@ -42,5 +42,5 @@ def retrievePdfAndAnswer():
 
     return retrieval_chain
 
-def formatDocs(docs):
+def format_docs(docs):
     return "\n\n".join(doc.page_content for doc in docs)

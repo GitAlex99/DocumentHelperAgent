@@ -8,10 +8,10 @@ class QuestionRequest(BaseModel):
     query: str
 
 @router.post("/ask")
-def askQuestion(request: QuestionRequest):
+def ask_question(request: QuestionRequest):
 
     print(f"start asking question: {request.query}")
-    worker = pdfRetrieveDocService.retrievePdfAndAnswer()
+    worker = pdfRetrieveDocService.retrieve_pdf_and_answer()
 
     answer = worker.invoke({"question": request.query})
 

@@ -11,7 +11,7 @@ from llama_cloud import AsyncLlamaCloud
 load_dotenv()
 
 
-async def ingestPdfFile(file: UploadFile):
+async def ingest_pdf_file(file: UploadFile):
 
     client = AsyncLlamaCloud(api_key=os.environ["LLAMA_API_KEY"])
     print(inspect.signature(client.parsing.parse))
